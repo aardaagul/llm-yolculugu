@@ -159,54 +159,66 @@ def call_llm(
     model: str,
     temperature: float = 0.0,
     seed: int | None = 42,
-    timeout: int = 90,
+    timeout: int = 180,
+    retries: int = 2,
 ) -> tuple[str, float]:
     """Seçilen LLM sağlayıcısına istek gönderir ve (yanıt_metni, süre_saniye) döndürür."""
-    start = time.perf_counter()
+    last_error: Exception | None = None
+    for attempt in range(retries + 1):
+        start = time.perf_counter()
+        try:
+            if provider == "ollama":
+                base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+                payload: dict[str, Any] = {
+                    "model": model,
+                    "messages": [{"role": "user", "content": prompt_text}],
+                    "stream": False,
+                    "keep_alive": "15m",
+                    "options": {"temperature": temperature},
+                }
+                if seed is not None:
+                    payload["options"]["seed"] = seed
 
-    if provider == "ollama":
-        base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
-        payload: dict[str, Any] = {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt_text}],
-            "stream": False,
-            "keep_alive": "15m",
-            "options": {"temperature": temperature},
-        }
-        if seed is not None:
-            payload["options"]["seed"] = seed
+                resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=timeout)
+                resp.raise_for_status()
+                content = resp.json()["message"]["content"]
+                return content.strip(), round(time.perf_counter() - start, 2)
 
-        resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=timeout)
-        resp.raise_for_status()
-        content = resp.json()["message"]["content"]
-        return content.strip(), round(time.perf_counter() - start, 2)
+            endpoints = {
+                "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY"),
+                "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
+                "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
+            }
+            if provider not in endpoints:
+                raise ValueError(f"Desteklenmeyen sağlayıcı: {provider}")
 
-    endpoints = {
-        "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY"),
-        "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
-        "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
-    }
-    if provider not in endpoints:
-        raise ValueError(f"Desteklenmeyen sağlayıcı: {provider}")
+            url, key_env = endpoints[provider]
+            api_key = os.getenv(key_env, "").strip()
+            if not api_key:
+                raise RuntimeError(f"{key_env} ortam değişkeni ayarlı değil. .env dosyasını kontrol edin.")
 
-    url, key_env = endpoints[provider]
-    api_key = os.getenv(key_env, "").strip()
-    if not api_key:
-        raise RuntimeError(f"{key_env} ortam değişkeni ayarlı değil. .env dosyasını kontrol edin.")
+            headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+            payload = {
+                "model": model,
+                "messages": [{"role": "user", "content": prompt_text}],
+                "temperature": temperature,
+            }
+            if seed is not None and provider in ("openai", "groq"):
+                payload["seed"] = seed
 
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-    payload = {
-        "model": model,
-        "messages": [{"role": "user", "content": prompt_text}],
-        "temperature": temperature,
-    }
-    if seed is not None and provider in ("openai", "groq"):
-        payload["seed"] = seed
+            resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+            resp.raise_for_status()
+            content = resp.json()["choices"][0]["message"]["content"]
+            return content.strip(), round(time.perf_counter() - start, 2)
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            last_error = exc
+            if attempt < retries:
+                time.sleep(2)
+                continue
+            raise
 
-    resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
-    resp.raise_for_status()
-    content = resp.json()["choices"][0]["message"]["content"]
-    return content.strip(), round(time.perf_counter() - start, 2)
+    assert last_error is not None
+    raise last_error
 
 
 def run_single_prompt(
@@ -243,7 +255,8 @@ def run_single_prompt(
 
         print(
             f"  [{item['id']}] Beklenen: {item['dogru_etiket']:<7} | "
-            f"Tahmin: {predicted:<8} | {status_icon:<6} | Format: {fmt_icon:<5} | {elapsed:.2f}s"
+            f"Tahmin: {predicted:<8} | {status_icon:<6} | Format: {fmt_icon:<5} | {elapsed:.2f}s",
+            flush=True,
         )
 
         rows.append(

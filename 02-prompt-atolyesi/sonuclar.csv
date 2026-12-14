@@ -1,3 +1,4 @@
 ﻿prompt_id,prompt_adi,yapilan_tek_degisiklik,model,temperature,dogru_sayisi,toplam_ornek,dogruluk_yuzde,format_uyumu,ort_sure_sn,hatali_ornekler,E01,E02,E03,E04,E05,E06,E07,E08,E09,E10
 01_kisa,Prompt 1: Kısa (Zero-shot),Başlangıç — yalın tek cümlelik görev talimatı,ollama/qwen2.5:3b,0.0,9,10,90.0,0/10,4.54,E03,Olumlu (✓),Nötr (✓),Acil (✗),Acil (✓),Şikayet (✓),Acil (✓),Nötr (✓),Olumlu (✓),Şikayet (✓),Acil (✓)
 02_ayrintili,Prompt 2: Ayrıntılı (Zero-shot),Tek değişiklik: 4 kategori tanımı ve sınır/öncelik kuralları eklendi,ollama/qwen2.5:3b,0.0,8,10,80.0,0/10,3.7,"E04, E05",Olumlu (✓),Nötr (✓),Şikayet (✓),Şikayet (✗),Olumlu (✗),Acil (✓),Nötr (✓),Olumlu (✓),Şikayet (✓),Acil (✓)
+03_few_shot,Prompt 3: Örnekli (Few-shot),Tek değişiklik: Veri seti dışından 4 etiketli örnek eklendi,ollama/qwen2.5:3b,0.0,7,10,70.0,0/10,4.19,"E04, E05, E10",Olumlu (✓),Nötr (✓),Şikayet (✓),Şikayet (✗),Nötr (✗),Acil (✓),Nötr (✓),Olumlu (✓),Şikayet (✓),Şikayet (✗)

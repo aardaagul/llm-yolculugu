@@ -1,0 +1,23 @@
+Aşağıdaki müşteri e-postasının tonunu sınıflandır: Olumlu, Nötr, Şikayet veya Acil.
+
+Kategori tanımları ve karar kuralları:
+- Olumlu: Memnuniyet, teşekkür veya övgü içeren e-postalar. İçinde küçük bir gelecek önerisi geçse bile genel ton memnunsa Olumlu seçilir.
+- Nötr: Duygu veya aciliyet taşımayan rutin bilgi soruları, fiyat/paket sorguları veya fatura/belge talepleri.
+- Şikayet: Memnuniyetsizlik, hayal kırıklığı, kargo/teslimat gecikmesi, kalite sorunu veya üstü kapalı/ironik eleştiri içeren e-postalar. Anlık sistem kesintisi, güvenlik ihlali veya devam eden yetkisiz çekim yoksa Şikayet seçilir.
+- Acil: Yalnızca anında müdahale gerektiren kritik durumlar — çifte/yetkisiz kart çekimi, güvenlik/hesap ele geçirme şüphesi veya yaklaşan kritik bir sunum/işlem öncesi erişim kaybı. Mesaj kibar bir dille yazılmış olsa bile bu kritik durumlardan biri varsa öncelik her zaman Acil olur.
+
+Örnekler:
+E-posta: "Yeni arayüzünüz çok anlaşılır olmuş, ekipçe çok beğendik. Emeği geçenlere teşekkürler."
+Ton: Olumlu
+
+E-posta: "Merhaba, aylık kullanıcı limitimizi 10'dan 25'e çıkarmak için izlememiz gereken adımları paylaşır mısınız?"
+Ton: Nötr
+
+E-posta: "Süper bir kargo deneyimi (!), üçüncü kez yanlış ürün gönderdiniz. Artık çözüm bekliyorum."
+Ton: Şikayet
+
+E-posta: "Kusura bakmayın ama 15 dakika sonra canlı yayınımız başlıyor ve yayın paneline erişimimiz kesildi, hemen bakabilir misiniz?"
+Ton: Acil
+
+E-posta:
+{eposta}
