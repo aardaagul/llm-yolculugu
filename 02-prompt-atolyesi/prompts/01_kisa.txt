@@ -1,0 +1,4 @@
+Aşağıdaki müşteri e-postasının tonunu sınıflandır: Olumlu, Nötr, Şikayet veya Acil.
+
+E-posta:
+{eposta}

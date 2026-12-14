@@ -138,17 +138,17 @@ def parse_response(raw_text: str, expect_json: bool) -> tuple[str, bool, str]:
         return unique_ordered[0], False, "Etiket fazladan açıklama içinde bulundu"
 
     if len(unique_ordered) > 1:
-        # Açıkça "Ton:/Sonuç:/Cevap:/Kategori:" deseninde belirtilmişse onu al
+        # Açıkça "tonu X" veya "Ton: X" kalıbı varsa öncelikle onu al
         explicit = re.search(
-            r"(?:ton|etiket|kategori|sonuç|sonuc|cevap|sınıf|sinif)\s*[:\-]\s*[\*\"'`]*\s*(olumlu|nötr|notr|şikayet|sikayet|acil)\b",
+            r"(?:tonu|ton|etiket|kategori|sonuç|sonuc|cevap|sınıf|sinif)\s*(?:[:\-]|(?:genellikle\s+)?)\s*[\*\"'`]*\s*(olumlu|nötr|notr|şikayet|sikayet|acil)",
             cleaned,
             flags=re.IGNORECASE,
         )
         if explicit:
             found = normalize_label(explicit.group(1))
             if found:
-                return found, False, "Birden fazla etiket geçiyor; sonuç satırından alındı"
-        return unique_ordered[-1], False, "Birden fazla etiket geçiyor; son geçen etiket alındı"
+                return found, False, "Birden fazla etiket geçiyor; ana yargı cümlesinden alındı"
+        return unique_ordered[0], False, "Birden fazla etiket geçiyor; ilk geçen etiket alındı"
 
     return "GEÇERSİZ", False, "Geçerli 4 etiketten hiçbiri üretilmedi"
 
