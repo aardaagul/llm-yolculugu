@@ -1,0 +1,33 @@
+Olasılık ve İstatistik - Koşullu Olasılık ve Bayes Teoremi
+
+Örnek uzay S, olası tüm sonuçların kümesidir. Bir A olayının olasılığı 0 <= P(A) <= 1 arasındadır.
+
+Koşullu Olasılık:
+B olayının gerçekleştiği bilindiğinde A olayının gerçekleşme olasılığı P(A|B) ile gösterilir.
+Formül: P(A|B) = P(A ∩ B) / P(B), burada P(B) > 0 olmalıdır.
+Eğer A ve B bağımsız (independent) olaylarsa, birinin gerçekleşmesi diğerinin olasılığını değiştirmez:
+P(A|B) = P(A) ve P(A ∩ B) = P(A) * P(B).
+Dikkat! Ayrık (mutually exclusive) olaylarla bağımsız olaylar sık karıştırılıyor:
+- Ayrık olaylar aynı anda gerçekleşemez: P(A ∩ B) = 0.
+- Olasılığı sıfırdan büyük iki olay hem ayrık hem bağımsız OLAMAZ (çünkü P(A)*P(B) > 0 iken P(A ∩ B) = 0 çelişir).
+
+Toplam Olasılık Yasası:
+Örnek uzayı ikişer ikişer ayrık ve birleşimi S'yi veren B1, B2, ..., Bn olaylarına bölersek:
+P(A) = toplam P(A|Bi) * P(Bi).
+
+Bayes Teoremi:
+Gözlenen bir kanıttan (B) yola çıkarak bir hipotezin (A) güncellenmiş olasılığını bulmamızı sağlar:
+P(A|B) = [ P(B|A) * P(A) ] / P(B)
+Burada:
+- P(A): Önsel olasılık (Prior) - kanıt gelmeden önceki başlangıç inancımız.
+- P(B|A): Olabilirlik (Likelihood) - A doğruyken kanıt B'yi görme olasılığı.
+- P(A|B): Sonsal olasılık (Posterior) - kanıtı gördükten sonra güncellenen olasılık.
+
+Klasik tıbbi test örneği (sınavda benzeri gelebilir):
+Bir hastalık toplumda çok nadir olsun: P(Hasta) = 0.01 (%1).
+Testin duyarlılığı %99 -> P(Pozitif|Hasta) = 0.99.
+Testin yanlış pozitif oranı %5 -> P(Pozitif|Sağlıklı) = 0.05.
+Pozitif çıkan birinin gerçekten hasta olma olasılığı:
+P(Pozitif) = (0.99 * 0.01) + (0.05 * 0.99) = 0.0099 + 0.0495 = 0.0594.
+P(Hasta|Pozitif) = 0.0099 / 0.0594 ≈ 0.1667 (%16.7).
+Yani test %99 duyarlı olsa bile hastalık çok nadir olduğu için pozitif sonucun çoğu yanlış pozitif çıkar! Buna taban oranı yanılgısı (base rate fallacy) denir.

@@ -1,0 +1,19 @@
+Nesneye Yönelik Programlama (NYP) - 4 Temel İlke ve Tasarım Notları
+
+Sınıf (class) bir şablondur, nesne (object) ise o şablondan bellekte üretilen somut örnektir (instance). NYP dört ana sütun üzerine kuruludur:
+
+1. Kapsülleme (Encapsulation):
+Veriyi (alanlar/attributes) ve o veri üzerinde çalışan metotları tek bir sınıf altında toplamak, dışarıdan doğrudan ve kontrolsüz erişimi gizlemektir.
+Örneğin BankaHesabi sınıfında bakiye alanı private yapılır; doğrudan hesap.bakiye = -500 yazılamaz. Bunun yerine paraYatir() ve paraCek() metotları üzerinden doğrulama yapılarak değiştirilir. Böylece nesne her zaman geçerli durumda kalır.
+
+2. Soyutlama (Abstraction):
+Kullanıcıya karmaşık iç detayları saklayıp yalnızca gerekli arayüzü sunmaktır. Araba sürerken gaz pedalına basarız ama motorun içindeki yakıt enjeksiyon detayını bilmemiz gerekmez.
+Java/C# gibi dillerde abstract class ve interface yapılarıyla, Python'da abc (Abstract Base Class) modülüyle uygulanır.
+
+3. Kalıtım (Inheritance):
+Bir alt sınıfın (subclass) üst sınıfın (superclass) ortak özellik ve metotlarını devralmasıdır ("is-a" ilişkisi, ör. Kedi bir Hayvandır). Kod tekrarını azaltır.
+Ancak hoca uyardı: Her şeyde kalıtım kullanma! Çok derin kalıtım ağaçları kodu kırılgan yapar. "Has-a" ilişkisi varsa (ör. Araba bir Motor içerir) kalıtım yerine bileşim (composition) tercih edilmelidir ("favor composition over inheritance").
+
+4. Çok Biçimlilik (Polymorphism):
+Aynı arayüz veya üst sınıf referansı üzerinden farklı alt sınıfların kendi davranışlarını sergilemesidir.
+Örneğin OdemeYontemi arayüzünde ode(tutar) metodu varsa, KrediKarti ve Havale sınıfları bu metodu kendi kurallarına göre ezer (override). Çağıran kod hangi ödeme türü olduğunu if-else ile kontrol etmek zorunda kalmadan tek bir odeme.ode(100) çağrısıyla çalışır. Bu da yeni ödeme türü eklemeyi kolaylaştırır (Açık-Kapalı İlkesi / Open-Closed Principle).

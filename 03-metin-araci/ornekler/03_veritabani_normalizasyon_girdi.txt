@@ -1,0 +1,20 @@
+Veri Tabanı Yönetim Sistemleri - Normalizasyon ve İndeksler
+
+Normalizasyon neden yapılır?
+Tablolardaki veri tekrarını (redundancy) azaltmak ve üç temel anormalliği önlemek için:
+- Ekleme anormalliği (Insertion anomaly): Başka bir kayıt olmadan yeni bilgiyi ekleyememe.
+- Güncelleme anormalliği (Update anomaly): Aynı veri birden fazla satırda durduğu için birini güncelleyip diğerini unutma riski.
+- Silme anormalliği (Deletion anomaly): Bir satırı silerken istemeden başka değerli bir bilgiyi de kaybetme.
+
+Normal Formlar (hoca 3NF'ye kadar kesin çıkar dedi):
+* 1NF (Birinci Normal Form): Her hücrede tek ve atomik değer olmalı; aynı sütunda virgülle ayrılmış liste veya tekrar eden kolon grupları (ders1, ders2, ders3) bulunmamalı. Her satır benzersiz bir birincil anahtarla (primary key) tanımlanmalı.
+* 2NF (İkinci Normal Form): Tablo 1NF olmalı ve kısmi bağımlılık (partial dependency) olmamalı. Yani bileşik anahtar (composite key) varsa anahtar olmayan her sütun anahtarın yalnızca bir parçasına değil tamamına bağlı olmalı.
+* 3NF (Üçüncü Normal Form): Tablo 2NF olmalı ve geçişli bağımlılık (transitive dependency) olmamalı. Anahtar olmayan bir sütun, başka bir anahtar olmayan sütuna bağlı olmamalı (ör. ogrenci_no -> bolum_kodu -> bolum_adi varsa bolum_adi ayrı Bölümler tablosuna alınmalı).
+
+Not: Çok aşırı normalizasyon çok fazla JOIN gerektirdiği için okuma ağırlıklı raporlama sistemlerinde bazen kontrollü denormalizasyon yapılabilir.
+
+İndeksleme (Indexing):
+Bir kitabın arkasındaki fihrist gibi çalışır. İndeks yoksa veri tabanı tüm tabloyu baştan sona tarar (Full Table Scan -> O(n)).
+B-Tree indeksi aralık sorgularında (BETWEEN, <, >, ORDER BY) çok etkilidir ve arama maliyetini O(log n) düzeyine indirir.
+Hash indeksi yalnızca tam eşitlik (=) sorgularında çok hızlıdır ama aralık sorgularında kullanılmaz.
+Dezavantaj: İndeksler diskte ek alan kaplar ve INSERT/UPDATE/DELETE işlemlerini biraz yavaşlatır çünkü her yazmada indeksin de güncellenmesi gerekir. Bu yüzden her sütuna rastgele indeks eklenmez.

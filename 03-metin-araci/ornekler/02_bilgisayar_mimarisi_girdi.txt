@@ -1,0 +1,24 @@
+Bilgisayar Mimarisi - Boru Hattı (Pipelining) ve Bellek Hiyerarşisi
+
+Derste işlemcilerin hızını artırmak için kullanılan iki büyük fikir işlendi: pipelining ve cache bellek.
+
+Boru Hattı (Pipelining):
+Tek bir komutun tamamlanma süresini (latency) kısaltmaz ama birim zamanda tamamlanan komut sayısını (throughput) artırır! Çamaşır yıkama örneği: bir makine yıkarken diğerini kurutmak, öbürünü ütülemek gibi.
+Klasik 5 aşamalı RISC boru hattı:
+- IF (Instruction Fetch): Komutu bellekten getir
+- ID (Instruction Decode): Komutu çöz ve yazmaçları (register) oku
+- EX (Execute): ALU işlemi veya adres hesabı yap
+- MEM (Memory Access): Gerekirse veri belleğine oku/yaz
+- WB (Write Back): Sonucu yazmaca geri yaz
+
+Boru hattı tehlikeleri (Hazards) yüzünden her çevrimde 1 komut bitmeyebilir:
+1. Yapısal tehlike (Structural hazard): İki aşama aynı anda aynı donanımı (ör. tek bir bellek birimini) isterse oluşur. Çözüm: Komut ve veri önbelleğini ayırmak (Harvard mimarisi).
+2. Veri tehlikesi (Data hazard): Bir komut önceki komutun henüz yazmadığı sonucu kullanmak isterse oluşur. Çözüm: Yönlendirme (forwarding / bypassing) veya gerekirse 1 çevrim bekleme (stall / bubble).
+3. Kontrol tehlikesi (Control hazard): Dallanma (branch) komutlarında bir sonraki komutun hangisi olacağı hemen bilinmez. Çözüm: Dallanma tahmini (branch prediction).
+
+Bellek Hiyerarşisi ve Önbellek (Cache):
+CPU çok hızlı ama ana bellek (DRAM) görece yavaş. Aradaki hız uçurumunu kapatmak için küçük ama çok hızlı SRAM tabanlı önbellekler (L1, L2, L3) kullanılır.
+Neden işe yarar? Yerellik ilkesi (Principle of Locality) sayesinde:
+- Zamansal yerellik (Temporal locality): Yakın zamanda kullanılan verinin tekrar kullanılma olasılığı yüksektir (ör. döngü sayaçları).
+- Uzamsal yerellik (Spatial locality): Bir bellek adresine erişildiyse hemen yanındaki adreslere de yakında erişilir (ör. dizi tarama).
+İstenen veri cache'te varsa "cache hit", yoksa "cache miss" olur ve ana bellekten blok halinde getirilir. Hit oranı arttıkça ortalama bellek erişim süresi (AMAT) düşer.

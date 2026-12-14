@@ -1,0 +1,22 @@
+Veri Yapıları - Hafta 4 Notları (Yığın, Kuyruk ve Bağlı Liste)
+
+Bugünkü derste temel doğrusal veri yapılarını karşılaştırdık. Hoca sınavda özellikle zaman karmaşıklığı farklarını ve gerçek kullanım alanlarını soracağını söyledi.
+
+1) Yığın (Stack):
+LIFO (Last In, First Out - Son Giren İlk Çıkar) mantığıyla çalışır. Üst üste dizilmiş tabaklar gibi düşünebiliriz.
+Temel işlemler: push (ekle), pop (çıkar), peek/top (en üsttekine bak). Hepsi O(1) zamanda çalışır.
+Nerelerde kullanılır? Fonksiyon çağrı yığını (call stack), tarayıcı geri tuşu, parantez eşleştirme kontrolü, metin editörlerinde geri al (undo).
+Taşma (stack overflow) sabit boyutlu diziyle kurulursa veya özyineleme (recursion) durma koşulu unutulursa olur.
+
+2) Kuyruk (Queue):
+FIFO (First In, First Out - İlk Giren İlk Çıkar) mantığıyla çalışır. Banka sırası gibi.
+Temel işlemler: enqueue (arkadan ekle), dequeue (önden çıkar). Doğru tasarım (bağlı liste veya dairesel dizi / circular array) ile O(1).
+Normal dizide baştan silince elemanları kaydırmak gerekir, o zaman O(n) olur -> bunu önlemek için dairesel kuyruk kullanılır!
+Kullanım alanları: Yazıcı kuyruğu, işletim sistemi işlem zamanlama (CPU scheduling), BFS (Genişlik Öncelikli Arama).
+
+3) Bağlı Liste (Linked List):
+Düğüm (node) yapılarından oluşur; her düğümde veri (data) ve sonraki düğümün adresi (next pointer) bulunur.
+Dizilerden farkı: Bellekte ardışık durmak zorunda değil, boyutu dinamik olarak büyüyüp küçülebilir.
+Başa ekleme/silme O(1), ancak belirli bir indekse rastgele erişim (random access) yok; n. elemana ulaşmak O(n) sürer.
+Dizilerde ise indekse erişim O(1) ama araya ekleme/silme kaydırma yüzünden O(n).
+Çift yönlü bağlı listede (doubly linked list) hem prev hem next işaretçisi olur, bu biraz fazla bellek harcar ama geriye gitmeyi ve bilinen bir düğümü silmeyi kolaylaştırır.

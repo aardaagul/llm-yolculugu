@@ -1,0 +1,2 @@
+# Bu araç yalnızca Python 3.10+ standart kütüphanesini kullanır (argparse, json, pathlib, urllib).
+# Ek üçüncü parti Python paketi kurulumu gerekmez; yerel LLM için Ollama gerekir.
