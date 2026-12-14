@@ -1,0 +1,28 @@
+Aşağıdaki müşteri e-postasının tonunu sınıflandır: Olumlu, Nötr, Şikayet veya Acil.
+
+Kategori tanımları ve karar kuralları:
+- Olumlu: Memnuniyet, teşekkür veya övgü içeren e-postalar. İçinde küçük bir gelecek önerisi geçse bile genel ton memnunsa Olumlu seçilir.
+- Nötr: Duygu veya aciliyet taşımayan rutin bilgi soruları, fiyat/paket sorguları veya fatura/belge talepleri.
+- Şikayet: Memnuniyetsizlik, hayal kırıklığı, kargo/teslimat gecikmesi, kalite sorunu veya üstü kapalı/ironik eleştiri içeren e-postalar. Anlık sistem kesintisi, güvenlik ihlali veya devam eden yetkisiz çekim yoksa Şikayet seçilir.
+- Acil: Yalnızca anında müdahale gerektiren kritik durumlar — çifte/yetkisiz kart çekimi, güvenlik/hesap ele geçirme şüphesi veya yaklaşan kritik bir sunum/işlem öncesi erişim kaybı. Mesaj kibar bir dille yazılmış olsa bile bu kritik durumlardan biri varsa öncelik her zaman Acil olur.
+
+Örnekler:
+E-posta: "Yeni arayüzünüz çok anlaşılır olmuş, ekipçe çok beğendik. Emeği geçenlere teşekkürler."
+Çıktı: {"ton": "Olumlu", "gerekce": "Müşteri yeni arayüzden duyduğu memnuniyeti ve teşekkürü dile getiriyor."}
+
+E-posta: "Merhaba, aylık kullanıcı limitimizi 10'dan 25'e çıkarmak için izlememiz gereken adımları paylaşır mısınız?"
+Çıktı: {"ton": "Nötr", "gerekce": "Duygu veya aciliyet içermeyen rutin bir bilgi talebi."}
+
+E-posta: "Süper bir kargo deneyimi (!), üçüncü kez yanlış ürün gönderdiniz. Artık çözüm bekliyorum."
+Çıktı: {"ton": "Şikayet", "gerekce": "Alaycı bir dille tekrarlayan yanlış teslimat sorunundan şikayet ediliyor."}
+
+E-posta: "Kusura bakmayın ama 15 dakika sonra canlı yayınımız başlıyor ve yayın paneline erişimimiz kesildi, hemen bakabilir misiniz?"
+Çıktı: {"ton": "Acil", "gerekce": "Çok yakın bir canlı yayın öncesi erişim kaybı acil müdahale gerektiriyor."}
+
+Çıktı formatı kuralı:
+Yanıtını YALNIZCA geçerli tek bir JSON nesnesi olarak ver. Markdown kod bloğu (```), selamlama veya JSON dışında hiçbir metin ekleme.
+Şema:
+{"ton": "<Olumlu|Nötr|Şikayet|Acil>", "gerekce": "<en fazla 1 kısa Türkçe cümle>"}
+
+E-posta:
+{eposta}
